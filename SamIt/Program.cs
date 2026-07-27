@@ -1,7 +1,11 @@
+using SamIt.Services.Implementations;
+using SamIt.Services.Interfaces;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IServiceSectionService,ServiceSectionService>();
 
 var app = builder.Build();
 
