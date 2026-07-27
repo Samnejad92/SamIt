@@ -53,8 +53,8 @@
     </div>
     <!-- /.preloader -->
     <div class="page-wrapper">
-        <partial name="_Header" />
-
+        @* <partial name="_Header" /> *@
+        @await Component.InvokeAsync("Header")
         <!-- Banner One Start -->
         <section class="main-slider main-slider-two">
             <div class="swiper-container thm-swiper__slider" data-swiper-options='{"slidesPerView": 1, "loop": true,

@@ -1,0 +1,58 @@
+﻿@using SamIt.ViewModels
+@model List<MenuViewModel>
+
+<header class="main-header-two clearfix">
+    <nav class="main-menu main-menu-two clearfix">
+
+        <div class="main-menu-two-wrapper clearfix">
+
+            <div class="main-menu-two-wrapper__left">
+
+                <div class="main-menu-two-wrapper__logo">
+                    <a asp-controller="Home" asp-action="Index">
+                        <img src="~/assets/images/resources/logo.png" alt="">
+                    </a>
+                </div>
+
+                <div class="main-menu-two-wrapper__main-menu">
+
+                    <a href="#" class="mobile-nav__toggler">
+                        <span></span>
+                    </a>
+
+                    <ul class="main-menu__list">
+
+                        @foreach (var item in Model)
+                        {
+                            @await Html.PartialAsync("_MenuItem", item)
+                        }
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div class="main-menu-two-wrapper__right">
+
+                <div class="main-menu-two-wrapper__search-box">
+                    <a href="#" class="main-menu-two-wrapper__search search-toggler icon-magnifying-glass"></a>
+                </div>
+
+                <div class="main-menu-two-wrapper__social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="clr-fb"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="clr-dri"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#" class="clr-ins"><i class="fab fa-instagram"></i></a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+</header>
+
+<div class="stricky-header stricked-menu main-menu main-menu-two">
+    <div class="sticky-header__content"></div>
+</div>

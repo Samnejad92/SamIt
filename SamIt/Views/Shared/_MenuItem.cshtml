@@ -1,0 +1,32 @@
+﻿@using SamIt.ViewModels
+@model MenuViewModel
+
+@if (Model.Children.Any())
+{
+    <li class="dropdown">
+
+        <a href="@Model.Url">
+            @Model.Title
+        </a>
+
+        <ul>
+
+            @foreach (var child in Model.Children)
+            {
+                @await Html.PartialAsync("_MenuItem", child)
+            }
+
+        </ul>
+
+    </li>
+}
+else
+{
+    <li>
+
+        <a href="@Model.Url">
+            @Model.Title
+        </a>
+
+    </li>
+}
