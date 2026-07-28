@@ -7,6 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IServiceSectionService,ServiceSectionService>();
 builder.Services.AddScoped<IMenuService, MenuService>();
+builder.Services.AddScoped<IWhyChooseUsService, WhyChooseUsService>();
+builder.Services.AddScoped<IFooterService, FooterService>();
 
 var app = builder.Build();
 

@@ -139,6 +139,34 @@ namespace SamIt.Services.Implementations
             Id = 6,
             Title = "تماس با ما",
             Url = "/contact"
+        },
+
+        new MenuViewModel
+        {
+            Id = 7,
+            Title = "آموزش",
+            Url = "#",
+            Children = new List<MenuViewModel>
+            {
+                new()
+                {
+                    Id = 71,
+                    Title = "طراحی سایت",
+                    Url = "/learn/web-design"
+                },
+                new()
+                {
+                    Id = 72,
+                    Title = "بورس",
+                    Url = "/learn/stock"
+                },
+                new()
+                {
+                    Id = 73,
+                    Title = "ارز دیجیتال",
+                    Url = "/learn/crypto"
+                },
+            }
         }
     };
 

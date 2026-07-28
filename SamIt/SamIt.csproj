@@ -7,12 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="ViewComponents\FooterViewComponent\" />
     <Folder Include="ViewComponents\HeroViewComponent\" />
     <Folder Include="ViewComponents\BlogViewComponent\" />
     <Folder Include="Views\Shared\Components\Blog\" />
-    <Folder Include="Views\Shared\Components\Footer\" />
     <Folder Include="Views\Shared\Components\Hero\" />
+    <Folder Include="wwwroot\assets\images\whychooseus\" />
+    <Folder Include="wwwroot\assets\uploads\" />
   </ItemGroup>
 
   <ItemGroup>

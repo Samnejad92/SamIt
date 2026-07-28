@@ -1,0 +1,196 @@
+﻿@using SamIt.ViewModels
+@model FooterViewModel
+
+<footer class="site-footer">
+
+    <div class="site-footer__top">
+
+        <div class="site-footer-top-bg"
+             style="background-image:url(@Url.Content("~/assets/images/backgrounds/site-footer-bg.jpg"))">
+        </div>
+
+        <div class="container">
+
+            <div class="row">
+
+                <!-- About -->
+                <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp"
+                     data-wow-delay="100ms">
+
+                    <div class="footer-widget__column footer-widget__about">
+
+                        <div class="footer-widget__about-logo">
+
+                            <a asp-controller="Home"
+                               asp-action="Index">
+
+                                <img src="@Model.Logo"
+                                     alt="SamIt">
+
+                            </a>
+
+                        </div>
+
+                        <p class="footer-widget__about-text">
+                            @Model.Description
+                        </p>
+
+                        <div class="footer-widget__about-social-list">
+
+                            @foreach (var social in Model.Socials)
+                            {
+                                <a href="@social.Url"
+                                   target="_blank">
+
+                                    <i class="@social.Icon"></i>
+
+                                </a>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-xl-2 col-lg-6 col-md-6 wow fadeInUp"
+                     data-wow-delay="200ms">
+
+                    <div class="footer-widget__column footer-widget__explore">
+
+                        <h3 class="footer-widget__title">
+                            دسترسی سریع
+                        </h3>
+
+                        <ul class="footer-widget__explore-list list-unstyled">
+
+                            @foreach (var item in Model.QuickLinks)
+                            {
+                                <li>
+
+                                    <a href="@item.Url">
+
+                                        @item.Title
+
+                                    </a>
+
+                                </li>
+                            }
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <!-- Services -->
+                <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp"
+                     data-wow-delay="300ms">
+
+                    <div class="footer-widget__column footer-widget__explore">
+
+                        <h3 class="footer-widget__title">
+                            خدمات
+                        </h3>
+
+                        <ul class="footer-widget__explore-list list-unstyled">
+
+                            @foreach (var item in Model.Services)
+                            {
+                                <li>
+
+                                    <a href="@item.Url">
+
+                                        @item.Title
+
+                                    </a>
+
+                                </li>
+                            }
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <!-- Contact -->
+                <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp"
+                     data-wow-delay="400ms">
+
+                    <div class="footer-widget__column footer-widget__contact">
+
+                        <h3 class="footer-widget__title">
+
+                            تماس با ما
+
+                        </h3>
+
+                        <p class="footer-widget__contact-text">
+
+                            @Model.Address
+
+                        </p>
+
+                        <div class="footer-widget__contact-info">
+
+                            <p>
+
+                                <a class="footer-widget__contact-phone"
+                                   href="tel:@Model.Phone">
+
+                                    @Model.Phone
+
+                                </a>
+
+                                <a class="footer-widget__contact-mail"
+                                   href="mailto:@Model.Email">
+
+                                    @Model.Email
+
+                                </a>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+
+    <div class="site-footer__bottom">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-xl-12">
+
+                    <div class="site-footer__bottom-inner">
+
+                        <p class="site-footer__bottom-text">
+
+                            @Model.Copyright
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
