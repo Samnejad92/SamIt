@@ -22,6 +22,7 @@ namespace SamIt.Services.Implementations
                 path.StartsWith("/js") ||
                 path.StartsWith("/lib") ||
                 path.StartsWith("/images") ||
+                path.StartsWith("/assets") ||
                 path.StartsWith("/favicon"))
                 return;
 

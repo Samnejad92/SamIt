@@ -45,7 +45,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseSession();
 
-app.UseMiddleware<VisitorTrackingMiddleware>();
+//app.usemiddleware<visitortrackingmiddleware>();
 
 app.UseRouting();
 
