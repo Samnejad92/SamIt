@@ -1,14 +1,36 @@
+using Microsoft.EntityFrameworkCore;
+using SamIt.Data;
+using SamIt.Middlewares;
 using SamIt.Services.Implementations;
 using SamIt.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+// MVC
 builder.Services.AddControllersWithViews();
+// DbContext
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+{
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection"));
+});
+// Session
+builder.Services.AddDistributedMemoryCache();
+
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+// Dependency Injection
 builder.Services.AddScoped<IServiceSectionService,ServiceSectionService>();
 builder.Services.AddScoped<IMenuService, MenuService>();
 builder.Services.AddScoped<IWhyChooseUsService, WhyChooseUsService>();
 builder.Services.AddScoped<IFooterService, FooterService>();
+builder.Services.AddScoped<IVisitorService, VisitorService>();
+
 
 var app = builder.Build();
 
@@ -21,6 +43,10 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseSession();
+
+app.UseMiddleware<VisitorTrackingMiddleware>();
+
 app.UseRouting();
 
 app.UseAuthorization();

@@ -16,7 +16,7 @@ namespace SamIt.Data
         #region DbSets
 
         public DbSet<Menu> Menus { get; set; }
-
+        public DbSet<VisitorLog> VisitorLogs => Set<VisitorLog>();
 
         #endregion
 
