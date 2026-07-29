@@ -138,7 +138,7 @@ namespace SamIt.Services.Implementations
         {
             Id = 6,
             Title = "تماس با ما",
-            Url = "/contact"
+            Url = "/contactus"
         },
 
         new MenuViewModel

@@ -7396,6 +7396,8 @@ body.boxed-wrapper {
 }
 
 .comment-form__input-box input[type="text"],
+.comment-form__input-box input[type="file"],
+.comment-form__input-box select,
 .comment-form__input-box input[type="email"] {
   height: 65px;
   width: 100%;
@@ -8132,7 +8134,7 @@ body.boxed-wrapper {
 .contact-page {
   position: relative;
   display: block;
-  padding: 120px 0 120px;
+  padding: 50px 0 50px;
 }
 
 .contact-page .container {

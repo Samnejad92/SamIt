@@ -13,7 +13,7 @@ namespace SamIt.Services.Implementations
                 Title = "راهکارهای حرفه‌ای برای توسعه کسب‌وکار آنلاین شما",
                 Description =
                     "در SamIt با استفاده از جدیدترین فناوری‌های طراحی و توسعه وب، وب‌سایت‌ها و نرم‌افزارهای اختصاصی را با تمرکز بر سرعت، امنیت، تجربه کاربری و سئو پیاده‌سازی می‌کنیم.",
-                Image = "/assets/images/whychooseus/whychooseus (2).jpg",
+                Image = "/assets/images/whychooseus/whychooseus (1).jpg",
                 ProjectCount = 120,
                 CustomerCount = 80,
                 ExperienceYear = 5,

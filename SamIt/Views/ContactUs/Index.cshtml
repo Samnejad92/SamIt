@@ -1,0 +1,260 @@
+﻿@using SamIt.ViewModels
+@model ContactUsViewModel
+@section Styles {
+    <style>
+        .contact-map-wrapper {
+            position: relative;
+        }
+
+        .contact-page-google-map__box {
+            width: 100%;
+            height: 550px;
+            border: 0;
+            border-radius: 15px;
+        }
+
+        .contact-map-card {
+            position: absolute;
+            top: 50%;
+            left: 40px;
+            transform: translateY(-50%);
+            width: 360px;
+            background: #fff;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.12);
+            z-index: 10;
+        }
+
+            .contact-map-card h3 {
+                margin-bottom: 25px;
+                font-weight: 700;
+            }
+
+            .contact-map-card ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .contact-map-card li {
+                display: flex;
+                gap: 18px;
+                margin-bottom: 25px;
+            }
+
+                .contact-map-card li:last-child {
+                    margin-bottom: 0;
+                }
+
+            .contact-map-card i {
+                width: 55px;
+                height: 55px;
+                border-radius: 50%;
+                background: #f4f6f8;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 20px;
+                color: #ff6b00;
+            }
+
+            .contact-map-card span {
+                display: block;
+                font-weight: 700;
+                margin-bottom: 4px;
+            }
+
+            .contact-map-card p,
+            .contact-map-card a {
+                color: #666;
+                text-decoration: none;
+            }
+
+        @@media(max-width:991px) {
+            .contact-map-card {
+                position: relative;
+                left: auto;
+                top: auto;
+                transform: none;
+                width: 100%;
+                margin-top: 25px;
+            }
+        }
+    </style>
+}
+<!--Page Header Start-->
+<section class="page-header" style="background-image: url(assets/images/backgrounds/page-header-bg.jpg);">
+    <div class="page-header-shape-1"></div>
+    <div class="page-header-shape-2"></div>
+    <div class="container">
+        <div class="page-header__inner">
+            <ul class="thm-breadcrumb list-unstyled">
+                <li><a href="/home/index">صفحه اصلی</a></li>
+                <li><span>.</span> </li>
+                <li>تماس با ما</li>
+            </ul>
+            <h2>تماس با ما</h2>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+<!--Contact Page Start-->
+<section class="contact-page">
+    <div class="container">
+        <div class="section-title text-center">
+            <h2 class="section-title__title">برای ما پیام بنویسید</h2>
+        </div>
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="contact-page__form">
+                    <form asp-action="SendMessage"
+                          asp-controller="Contact"
+                          method="post"
+                          enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="comment-form__input-box">
+                                    <input asp-for="FullName"
+                                           placeholder="نام و نام خانوادگی">
+                                    <span asp-validation-for="FullName"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="comment-form__input-box">
+                                    <input asp-for="PhoneNumber"
+                                           placeholder="شماره تماس">
+                                    <span asp-validation-for="PhoneNumber"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="comment-form__input-box">
+                                    <input asp-for="Email"
+                                           placeholder="ایمیل">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="comment-form__input-box">
+                                    <select asp-for="ProjectType">
+                                        <option value="">نوع پروژه</option>
+                                        <option>طراحی سایت شرکتی</option>
+                                        <option>فروشگاه اینترنتی</option>
+                                        <option>برنامه نویسی اختصاصی</option>
+                                        <option>اپلیکیشن تحت وب</option>
+                                        <option>سئو</option>
+                                        <option>طراحی لوگو</option>
+                                        <option>تولید محتوا</option>
+                                        <option>مشاوره</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="comment-form__input-box">
+                                    <select asp-for="Budget">
+                                        <option value="">بودجه تقریبی</option>
+                                        <option>کمتر از 20 میلیون</option>
+                                        <option>20 تا 50 میلیون</option>
+                                        <option>50 تا 100 میلیون</option>
+                                        <option>بیشتر از 100 میلیون</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="comment-form__input-box">
+                                    <select asp-for="DeliveryTime">
+                                        <option value="">زمان مورد انتظار</option>
+                                        <option>فوری</option>
+                                        <option>یک ماه</option>
+                                        <option>دو ماه</option>
+                                        <option>بیش از دو ماه</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="comment-form__input-box">
+                                    <input asp-for="CompanyName"
+                                           placeholder="نام شرکت">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="comment-form__input-box">
+                                    <input asp-for="Website"
+                                           placeholder="آدرس وب سایت فعلی">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="comment-form__input-box">
+                                    <textarea asp-for="Message"
+                                              rows="7"
+                                              placeholder="درباره پروژه خود توضیح دهید..."></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <button type="submit"
+                                        class="thm-btn">
+                                    ارسال درخواست
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--Contact Page End-->
+<hr />
+<!--Contact Page Google Map Start-->
+<section class="contact-page-google-map">
+    <div class="container">
+        <div class="section-title text-center">
+            <h2 class="section-title__title">با ما تماس بگیرید</h2>
+        </div>
+        <div class="contact-map-wrapper">
+            <iframe class="contact-page-google-map__box"
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d868.9847960305522!2d58.35806797007512!3d29.10590008876266!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2s!4v1785225407085!5m2!1sen!2s"
+                    allowfullscreen=""
+                    loading="lazy">
+            </iframe>
+            <div class="contact-map-card">
+                <h3>اطلاعات تماس</h3>
+                <ul>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <span>آدرس</span>
+                            <p>کرمان، بم، ارگ جدید</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <span>تلفن</span>
+                            <a href="tel:+989125456020">
+                                6020 545 912 98+<br />
+                                6020 030 991 98+
+                            </a>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <span>ایمیل</span>
+                            <a href="mailto:info@samit.ir">
+                                info@samit.ir
+                            </a>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="far fa-clock"></i>
+                        <div>
+                            <span>ساعات کاری</span>
+                            <p>شنبه تا پنجشنبه | ۸:۰۰ تا ۱۸:۰۰</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<!--Contact Page Google Map End-->
